@@ -18,6 +18,12 @@ function App() {
   const location = useLocation();
 
   useEffect(() => {
+    if (location.pathname === '/pricing') {
+      setTimeout(() => {
+        document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+      return;
+    }
     // If we have a hash in the URL, don't scroll to top, let the anchor work
     if (!location.hash && location.pathname !== '/proof') {
       window.scrollTo(0, 0);
@@ -40,6 +46,9 @@ function App() {
         <Routes>
           {/* Main SaaS Landing Page */}
           <Route path="/" element={<Home setNavActive={setNavActive} />} />
+
+          {/* Pricing route */}
+          <Route path="/pricing" element={<Home setNavActive={setNavActive} />} />
 
           {/* Proof page route */}
           <Route path="/proof" element={<Home setNavActive={setNavActive} />} />

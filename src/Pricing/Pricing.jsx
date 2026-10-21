@@ -4,51 +4,51 @@ import styles from './Pricing.module.css';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 const FREE_FEATURES_EN = [
-    { text: 'Custom Mini Shop URL (cbstudio.me/@you)' },
-    { text: 'Upload & Host Digital Products / Guides (Free Downloads)' },
-    { text: 'Full Mini Shop Customization' },
-    { text: 'Custom Color Themes & Typography Styles' },
-    { text: 'Drag-and-Drop Layout Controls & Conversion FAQs' },
+    { text: 'Custom Mini Site URL (cbstudio.me/@you)' },
+    { text: 'Upload & Host Free Downloads & Lead Magnets' },
+    { text: 'Sell Paid Digital Products (9% platform fee)' },
+    { text: '1-on-1 Consultations & Bookings (9% platform fee)' },
+    { text: 'Direct Payouts via Stripe Connect' },
+    { text: 'Full Mini Site Customization & Themes' },
+    { text: 'Audience List (Collect up to 50 email subscribers)' },
     { text: 'Unlimited Custom Links & All 9 Social Channels' },
-    { text: 'Full Affiliate Hub (Access to UAE Brand Deals & Database)' },
-    { text: 'Basic Social & Follower Growth Overview' },
+    { text: 'UAE Brand Deals & Affiliate Database' },
 ];
 
 const CREATOR_FEATURES_EN = [
-    { text: 'Everything in Starter Plan, plus:', isHeading: true },
-    { text: 'Sell Digital Products for Money (Keep 100% of Revenue)' },
-    { text: 'Stripe Connect Integration (Instant Creator Payouts)' },
-    { text: 'AI eBook & Cover Generator (Create in 60s)' },
+    { text: 'Everything in Free Plan, plus:', isHeading: true },
+    { text: '0% Transaction Fees (Keep 100% of sales & bookings)' },
+    { text: 'AI Product & 3D Cover Generator (Create in 60s)' },
+    { text: 'Visual Product & eBook Editor' },
+    { text: 'Mini Site Analytics Hub (Views, clicks & traffic channels)' },
+    { text: 'Unlimited Email Campaigns & Audience Broadcasts' },
+    { text: 'Automated Product Delivery Emails' },
+    { text: 'Subscriber List Access & Unlimited CSV Export' },
     { text: 'Creator Launch Guides & 24/7 Priority Support' },
-    { text: 'Mini Shop Analytics (Views, Clicks & Sell Rate)' },
-    { text: 'Subscriber List Access & CSV Export' },
-    { text: 'Automated Email Delivery' },
-    { text: 'Email Marketing & Promotional Funnels' },
-    { text: '1-on-1 Creator Bookings & Consultations' },
 ];
 
 const FREE_FEATURES_AR = [
-    { text: 'رابط متجر مصغر مخصص (cbstudio.me/@you)' },
-    { text: 'رفع واستضافة المنتجات الرقمية والدلائل (تنزيلات مجانية)' },
-    { text: 'تخصيص المتجر بالكامل وفق هويتك' },
-    { text: 'سمات ألوان وأنماط خطوط مخصصة' },
-    { text: 'تحكم بالسحب والإفلات وأسئلة شائعة لزيادة التحويل' },
+    { text: 'رابط موقع مصغر مخصص (cbstudio.me/@you)' },
+    { text: 'رفع واستضافة التنزيلات المجانية ومصائد العملاء' },
+    { text: 'بيع المنتجات الرقمية المدفوعة (رسوم المنصة 9%)' },
+    { text: 'استشارات وحجوزات 1-on-1 (رسوم المنصة 9%)' },
+    { text: 'عوايد وتحويلات مباشرة عبر سترايب كونكت' },
+    { text: 'تخصيص كامل للموقع المصغر وقوالب التصميم' },
+    { text: 'قائمة الجمهور (جمع حتى 50 مشترك بالبريد)' },
     { text: 'روابط مخصصة غير محدودة وجميع قنوات التواصل الـ 9' },
-    { text: 'مركز التسويق بالعمولة (صفقات العلامات التجارية في الإمارات)' },
-    { text: 'نظرة عامة أساسية على نمو المتابعين والتفاعل' },
+    { text: 'قاعدة بيانات صفقات العلامات التجارية والشراكات بالإمارات' },
 ];
 
 const CREATOR_FEATURES_AR = [
-    { text: 'كل ما في خطة المبتدئين، بالإضافة إلى:', isHeading: true },
-    { text: 'بيع المنتجات الرقمية (احتفظ بـ 100% من أرباحك)' },
-    { text: 'ربط مباشر مع سترايب (عوايد فورية لمنشئ المحتوى)' },
-    { text: 'صانع الكتب والأغلفة بالذكاء الاصطناعي (أطلق في 60 ثانية)' },
-    { text: 'دلائل الإطلاق ودعم مباشر بأولوية 24/7' },
-    { text: 'تحليلات المتجر (المشاهدات، النقرات ومعدل البيع)' },
-    { text: 'الوصول لقائمة المشتركين وتصدير ملفات CSV' },
-    { text: 'تسليم تلقائي للملفات عبر البريد الإلكتروني' },
-    { text: 'تسويق عبر البريد الإلكتروني ومسارات ترويجية' },
-    { text: 'حجوزات واستشارات 1-on-1 مع المبدع' },
+    { text: 'كل ما في الخطة المجانية، بالإضافة إلى:', isHeading: true },
+    { text: '0% رسوم معاملات (احتفظ بـ 100% من المبيعات والحجوزات)' },
+    { text: 'صانع المنتجات والأغلفة ثلاثية الأبعاد بالذكاء الاصطناعي (أطلق في 60 ثانية)' },
+    { text: 'محرر مرئي للمنتجات والكتب الإلكترونية' },
+    { text: 'مركز تحليلات الموقع المصغر (المشاهدات والنقرات ومصادر الزيارات)' },
+    { text: 'حملات بريدية ورسائل بث غير محدودة للجمهور' },
+    { text: 'تسليم تلقائي للمنتجات عبر البريد الإلكتروني' },
+    { text: 'الوصول لقائمة المشتركين وتصدير غير محدود لملفات CSV' },
+    { text: 'دلائل إطلاق المبدعين ودعم مباشر بأولوية 24/7' },
 ];
 
 export default function Pricing() {
@@ -63,7 +63,7 @@ export default function Pricing() {
         if (e && e.preventDefault) e.preventDefault();
         if (window.fbq) {
             window.fbq('track', 'InitiateCheckout', {
-                content_name: 'Free Starter Plan',
+                content_name: 'Free Plan',
                 plan: 'free',
                 currency: 'AED',
                 value: 0.00,
@@ -73,7 +73,7 @@ export default function Pricing() {
         if (window.gtag) {
             window.gtag('event', 'begin_checkout', {
                 event_category: 'SaaS Signup Start',
-                event_label: 'Free Starter Plan',
+                event_label: 'Free Plan',
                 value: 0
             });
         }
@@ -118,8 +118,8 @@ export default function Pricing() {
                 </h2>
                 <p className={styles.sectionSubtitle}>
                     {isAr 
-                        ? 'ابدأ مجاناً مع تخصيص كامل لمتجرك، أو ابدأ تجربتك المجانية لمدة 7 أيام لخطة المبدعين لتطلق استوديو الذكاء الاصطناعي بالكامل.'
-                        : 'Get started for free with full storefront customization, or start your 7-day trial of the Creator Plan to unleash our full AI studio.'}
+                        ? 'ابدأ مجاناً مع تخصيص كامل لموقعك المصغر، أو ابدأ تجربتك المجانية لمدة 7 أيام لخطة المبدعين لتطلق استوديو الذكاء الاصطناعي بالكامل.'
+                        : 'Get started for free with full mini site customization, or start your 7-day trial of the Creator Plan to unleash our full AI studio.'}
                 </p>
             </div>
 
@@ -130,7 +130,7 @@ export default function Pricing() {
                     className={`${styles.mobileTabBtn} ${activeTab === 'free' ? styles.mobileTabActive : ''}`}
                     onClick={() => setActiveTab('free')}
                 >
-                    <i className="ri-gift-line" /> {isAr ? 'خطة المبتدئين (0 درهم)' : 'Starter Plan (0 AED)'}
+                    <i className="ri-gift-line" /> {isAr ? 'الخطة المجانية (0 درهم)' : 'Free Plan (0 AED)'}
                 </button>
                 <button
                     type="button"
@@ -157,7 +157,7 @@ export default function Pricing() {
                             </span>
                             <span className={styles.planPeriod}>{isAr ? '/ للأبد' : '/forever'}</span>
                         </div>
-                        <h3 className={styles.planName}>{isAr ? 'خطة المبتدئين' : 'Starter Plan'}</h3>
+                        <h3 className={styles.planName}>{isAr ? 'الخطة المجانية' : 'Free Plan'}</h3>
 
                         {/* Free Notice Box */}
                         <div className={styles.freeHighlightBox}>
@@ -193,7 +193,7 @@ export default function Pricing() {
                     </div>
 
                     <div className={styles.cardFooter}>
-                        <span className={styles.secureItem}><i className="ri-store-2-line" /> {isAr ? 'متجر مخصص' : 'Custom Store'}</span>
+                        <span className={styles.secureItem}><i className="ri-layout-line" /> {isAr ? 'موقع مصغر' : 'Mini Site'}</span>
                         <span className={styles.secureSeperator} />
                         <span className={styles.secureItem}><i className="ri-bank-card-line" /> Stripe</span>
                         <span className={styles.secureSeperator} />
