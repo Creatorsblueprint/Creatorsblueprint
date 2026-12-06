@@ -51,7 +51,18 @@ export default function Footer() {
                 </div>
 
                 <div className={styles.footerBottom}>
-                    <p>© {new Date().getFullYear()} Creators Blueprint. {t.footer.rights}</p>
+                    <p>
+                        © {new Date().getFullYear()} Creators Blueprint. {t.footer.rights}{' '}
+                        <span aria-hidden="true" style={{ opacity: 0.45, margin: '0 0.35rem' }}>·</span>
+                        <a
+                            href="https://daydream.ae"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ color: 'inherit', textDecoration: 'none', opacity: 0.72 }}
+                        >
+                            Built by Daydream
+                        </a>
+                    </p>
                 </div>
 
             </div>
