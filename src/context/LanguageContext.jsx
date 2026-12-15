@@ -1,4 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { langForPath, homePathFor } from '../seo.js';
 
 const LanguageContext = createContext();
 
@@ -18,13 +20,13 @@ export const translations = {
       titleHighlight: 'all in one link',
       titleEmoji: ' 😉',
       title: 'Your creator business, all in one link 😉',
-      subtitle: 'Manage your store, sell digital products & connect with your audience. Free forever, ready in 60 seconds.',
-      subtitleMobile: 'Manage, sell & connect with your audience in one link.',
+      subtitle: 'The link in bio and creator store for UAE creators. Sell digital products and bookings, get paid through Stripe. Free forever, ready in 60 seconds.',
+      subtitleMobile: 'Your link in bio and creator store. Sell digital products and bookings in one link.',
       formTitle: 'Claim your creator store',
       formSubtitle: 'Free forever · No credit card required',
       domainPrefix: 'cbstudio.me/',
       handlePlaceholder: 'yourname',
-      cta: 'Claim Your Store for Free →',
+      cta: 'Claim Your Store for Free',
       trustSubtext: '100% Free Plan available · Instant setup',
       signInPrompt: 'Already have an account?',
       signInLink: 'Sign in to your studio',
@@ -80,7 +82,7 @@ export const translations = {
     },
     features: {
       title: 'Your creator stack, simplified',
-      subtitle: 'Replace 6+ separate monthly tools with 1 platform built for GCC creators.',
+      subtitle: 'Replace 5 separate monthly tools with 1 platform built for GCC creators.',
       receiptTag: 'SEPARATE SUBSCRIPTIONS BILL',
       receiptTitle: '5 Separate Monthly Tools',
       estTotal: "WHAT YOU'LL SPEND OTHERWISE",
@@ -122,7 +124,7 @@ export const translations = {
     },
     trustStrip: [
       { icon: 'ri-links-line', text: 'The #1 link in bio for creator businesses' },
-      { icon: 'ri-shield-check-fill', text: 'Secure payments through Stripe (0% fee)' },
+      { icon: 'ri-shield-check-fill', text: 'Secure payments through Stripe' },
       { icon: 'ri-flashlight-fill', text: 'Launch in under 5 minutes' },
       { icon: 'ri-earth-line', text: 'Built for GCC & Global Creators' },
       { icon: 'ri-code-s-slash-line', text: 'No coding required' }
@@ -139,6 +141,15 @@ export const translations = {
         caroline: 'Hosting and selling my 2 ebooks about my surgeries and modeling has been a game changer! @creatorsblueprint makes it so easy. ✨',
         rena: 'I went from having no online presence to having my own creator store live in one afternoon. @creatorsblueprint made it so simple! ✨'
       }
+    },
+    claim: {
+      title: 'Pick your link and open your store today',
+      subtitle: 'Free forever on the Free Plan, no card needed. Your store is live in about 60 seconds.',
+      fieldLabel: 'Choose your store link',
+      placeholder: 'yourname',
+      button: 'Claim my link',
+      signInPrompt: 'Already have a store?',
+      signInLink: 'Sign in',
     },
     faq: {
       title: 'Frequently asked questions',
@@ -158,7 +169,7 @@ export const translations = {
         },
         {
           q: 'How do payments work?',
-          a: 'We connect directly to Stripe. When customers buy your digital products or services, money goes straight to your bank account with 0% platform commission.'
+          a: 'We connect directly to Stripe. When customers buy your digital products or services, the money goes straight to your bank account. The Creator Plan charges 0% platform fees; on the Free Plan a 9% platform fee applies to paid products and bookings.'
         },
         {
           q: 'How are digital products delivered to buyers?',
@@ -193,13 +204,13 @@ export const translations = {
       titleHighlight: 'في رابط واحد',
       titleEmoji: ' 😉',
       title: 'مشروعك الرقمي بالكامل، في رابط واحد 😉',
-      subtitle: 'أدِر متجرك، بِع منتجاتك الرقمية وتواصل مع جمهورك. مجاناً للأبد وجاهز في 60 ثانية.',
-      subtitleMobile: 'أدِر متجرك، بِع منتجاتك وتواصل مع جمهورك في رابط واحد.',
+      subtitle: 'رابط البايو ومتجر صناع المحتوى في الإمارات. بِع منتجاتك الرقمية وحجوزاتك واستلم أرباحك عبر سترايب. مجاناً للأبد وجاهز في 60 ثانية.',
+      subtitleMobile: 'رابط البايو ومتجرك الرقمي. بِع منتجاتك وحجوزاتك في رابط واحد.',
       formTitle: 'احجز متجرك الآن',
       formSubtitle: 'مجاني للأبد · لا يتطلب بطاقة ائتمان',
       domainPrefix: 'cbstudio.me/',
       handlePlaceholder: 'اسمك',
-      cta: 'احجز متجرك وابدأ مجاناً ←',
+      cta: 'احجز متجرك وابدأ مجاناً',
       trustSubtext: 'خطة مجانية 100% متاحة · إعداد فوري',
       signInPrompt: 'لديك حساب بالفعل؟',
       signInLink: 'تسجيل الدخول للاستوديو',
@@ -255,7 +266,7 @@ export const translations = {
     },
     features: {
       title: 'منصة واحدة تجمع كل ما تحتاجه',
-      subtitle: 'استبدل أكثر من 5 أدوات منفصلة بـ منصة واحدة مخصصة لمنشئي المحتوى.',
+      subtitle: 'استبدل 5 أدوات منفصلة بمنصة واحدة مخصصة لمنشئي المحتوى.',
       receiptTag: 'فاتورة الاشتراكات الشهرية المنفصلة',
       receiptTitle: '5 أدوات منفصلة ومكلفة',
       estTotal: 'ما ستنفقه بدون المنصة',
@@ -297,7 +308,7 @@ export const translations = {
     },
     trustStrip: [
       { icon: 'ri-links-line', text: 'المنصة الأولى للروابط والمتاجر الرقمية' },
-      { icon: 'ri-shield-check-fill', text: 'مدفوعات آمنة عبر سترايب (بعمولة 0%)' },
+      { icon: 'ri-shield-check-fill', text: 'مدفوعات آمنة عبر سترايب' },
       { icon: 'ri-flashlight-fill', text: 'انطلق وأطلق متجرك في أقل من 5 دقائق' },
       { icon: 'ri-earth-line', text: 'صُمم لمنشئي المحتوى في الخليج والعالم' },
       { icon: 'ri-code-s-slash-line', text: 'بدون الحاجة لخبرة برمجة' }
@@ -314,6 +325,15 @@ export const translations = {
         caroline: 'نشر وبيع كتابيّ الرقميين حول العمليات عروض الأزياء كان تحولاً جذرياً! المنصة تسهل كل شيء. ✨',
         rena: 'انتقلت من عدم وجود متجر إلى إطلاق متجري بالكامل في ظهيرة يوم واحد! تجربة سهلة جداً. ✨'
       }
+    },
+    claim: {
+      title: 'اختر رابطك وافتح متجرك اليوم',
+      subtitle: 'مجاني للأبد مع الخطة المجانية، بدون بطاقة ائتمان. متجرك جاهز خلال 60 ثانية تقريباً.',
+      fieldLabel: 'اختر رابط متجرك',
+      placeholder: 'yourname',
+      button: 'احجز رابطي',
+      signInPrompt: 'لديك متجر بالفعل؟',
+      signInLink: 'سجّل الدخول',
     },
     faq: {
       title: 'الأسئلة الشائعة',
@@ -333,7 +353,7 @@ export const translations = {
         },
         {
           q: 'كيف تعمل المدفوعات واستلام الأموال؟',
-          a: 'نربط متجرك مباشرة بـ سترايب (Stripe). عندما يشتري العملاء منتجاتك الرقمية أو خدماتك، تذهب الأموال مباشرة إلى حسابك البنكي بعمولة 0%.'
+          a: 'نربط متجرك مباشرة بـ سترايب (Stripe). عندما يشتري العملاء منتجاتك الرقمية أو خدماتك، تذهب الأموال مباشرة إلى حسابك البنكي. خطة المبدعين بدون أي رسوم منصة (0%)، أما في الخطة المجانية فتُطبَّق رسوم منصة بنسبة 9% على المنتجات المدفوعة والحجوزات.'
         },
         {
           q: 'كيف يتم تسليم المنتجات الرقمية للمشترين؟',
@@ -356,10 +376,27 @@ export const translations = {
 };
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState('en');
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  // On the homepage the URL decides the language ("/" English, "/ar" Arabic),
+  // so each language has its own address search engines can index.
+  // Elsewhere (legal pages, event) the visitor's last choice is kept.
+  const urlLang = langForPath(pathname);
+  const [chosenLang, setLang] = useState(urlLang || 'en');
+  const lang = urlLang || chosenLang;
+
+  useEffect(() => {
+    if (urlLang) setLang(urlLang);
+  }, [urlLang]);
+
+  const otherLang = lang === 'en' ? 'ar' : 'en';
+  // Where the language switch goes: the other language's homepage, or null off the homepage.
+  const langSwitchHref = urlLang ? homePathFor(otherLang) : null;
 
   const toggleLanguage = () => {
-    setLang(prev => (prev === 'en' ? 'ar' : 'en'));
+    if (langSwitchHref) navigate(langSwitchHref);
+    else setLang(otherLang);
   };
 
   useEffect(() => {
@@ -370,7 +407,7 @@ export function LanguageProvider({ children }) {
   const t = translations[lang];
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLanguage, t }}>
+    <LanguageContext.Provider value={{ lang, otherLang, setLang, toggleLanguage, langSwitchHref, homePath: homePathFor(lang), t }}>
       {children}
     </LanguageContext.Provider>
   );

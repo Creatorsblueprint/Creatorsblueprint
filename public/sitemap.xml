@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- List only canonical, indexable URLs. /pricing and /proof render the homepage
+     and declare it as canonical, so they are not listed here. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.creatorsblueprint.io/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.creatorsblueprint.io/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.creatorsblueprint.io/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.creatorsblueprint.io/" />
+    <image:image>
+      <image:loc>https://www.creatorsblueprint.io/Images/og-image.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.creatorsblueprint.io/Images/creators/hajira_storefront.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.creatorsblueprint.io/ar</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.creatorsblueprint.io/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.creatorsblueprint.io/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.creatorsblueprint.io/" />
+  </url>
+  <url>
+    <loc>https://www.creatorsblueprint.io/event</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.creatorsblueprint.io/legal/privacy</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://www.creatorsblueprint.io/legal/terms</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+</urlset>

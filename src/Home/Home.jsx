@@ -5,6 +5,7 @@ import Features from '../Features/Features';
 import HowItWorks from '../HowItWorks/HowItWorks';
 import Pricing from '../Pricing/Pricing';
 import FAQ from '../FAQ/FAQ';
+import CTA from '../CTA/CTA';
 
 export default function Home() {
     return (
@@ -16,6 +17,7 @@ export default function Home() {
             <HowItWorks />
             <Pricing />
             <FAQ />
+            <CTA />
         </main>
     );
 }

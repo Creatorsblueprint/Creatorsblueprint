@@ -111,9 +111,9 @@ export default function Pricing() {
             <div className={styles.pricingHeader}>
                 <h2 className={styles.sectionTitle}>
                     {isAr ? (
-                        <>كل ما تحتاجه لـ <span>بناء مشروعك الرقمي</span></>
+                        'كل ما تحتاجه لبناء مشروعك الرقمي'
                     ) : (
-                        <>Everything you need to <span>build your creator empire</span></>
+                        'Everything you need to build your creator business'
                     )}
                 </h2>
                 <p className={styles.sectionSubtitle}>

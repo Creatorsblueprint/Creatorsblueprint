@@ -1,85 +1,172 @@
-.finalCtaSection {
+/* Closing section. Uses the page's own vocabulary: the orange band from
+   "How it works" and the white cbstudio.me pill + blue button from the hero,
+   so the page opens and closes on the same idea. */
+
+.claimSection {
   width: 100%;
-  padding: 80px 24px 100px 24px;
-  background: var(--bg-page);
-  display: flex;
-  justify-content: center;
+  background: var(--accent-orange);
+  padding: 100px 24px;
 }
 
-.finalCtaBox {
-  width: 100%;
+.claimInner {
   max-width: 1140px;
-  background: var(--bg-surface-subtle);
-  border: 1px solid var(--border-light);
-  border-radius: 28px;
-  padding: 60px 40px;
+  margin: 0 auto;
   text-align: center;
-  box-shadow: var(--shadow-sm);
+}
+
+/* Matches the other section titles on orange bands. */
+.claimTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: #FFFFFF;
+  max-width: 20ch;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+/* White like the other orange bands; weight 600 helps it hold up on orange. */
+.claimSub {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #FFFFFF;
+  max-width: 520px;
+  margin: 14px auto 0;
+  text-wrap: balance;
+}
+
+.claimForm {
+  width: 100%;
+  max-width: 600px;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The hero's URL pill, made larger and editable. */
+.urlField {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+  border-radius: var(--radius-pill);
+  padding: 16px 26px;
+  box-shadow: 0 14px 34px rgba(15, 27, 61, 0.18);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  cursor: text;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.urlField:focus-within {
+  border-color: var(--accent-blue);
+  box-shadow: 0 14px 34px rgba(15, 27, 61, 0.18), 0 0 0 4px rgba(29, 78, 216, 0.28);
+}
+
+.urlDomain {
+  font-weight: 700;
+  color: #0F1B3D;
+  white-space: nowrap;
+}
+
+.urlInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: inherit;
+  color: var(--accent-orange);
+  caret-color: var(--accent-orange);
+  outline: none;
+}
+
+.urlInput::placeholder {
+  color: var(--accent-orange);
+  opacity: 0.45;
+}
+
+.claimActions {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 14px;
 }
 
-.finalCtaTitle {
-  font-family: var(--font-display);
-  font-size: 2.8rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  line-height: 1.15;
-  letter-spacing: -1px;
-  margin: 0 0 16px 0;
-  max-width: 720px;
-}
-
-.finalCtaTitle span {
-  color: var(--accent-blue);
-}
-
-.finalCtaSub {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin: 0 0 32px 0;
-  max-width: 600px;
-}
-
-.finalCtaBtnGroup {
-  margin-bottom: 20px;
-}
-
-.primaryButtonLarge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: var(--accent-orange);
-  color: #ffffff;
-  font-size: 1.05rem;
-  font-weight: 700;
-  padding: 16px 36px;
+/* Same as the hero's main button. */
+.claimButton {
+  width: 100%;
+  height: 56px;
+  background: var(--accent-blue);
+  color: #FFFFFF;
+  border: 0;
   border-radius: 16px;
-  text-decoration: none;
-  border: none;
+  padding: 0 24px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
   cursor: pointer;
-  box-shadow: var(--shadow-orange-glow);
-  transition: all 0.2s ease;
+  box-shadow: 0 10px 28px rgba(15, 27, 61, 0.28);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.primaryButtonLarge:hover {
+.claimButton:hover {
+  background: var(--accent-blue-hover);
   transform: translateY(-2px);
-  background: var(--accent-orange-hover);
-  box-shadow: 0 12px 32px rgba(255, 77, 0, 0.4);
 }
 
-.finalCtaAssurance {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-secondary);
-  font-size: 0.88rem;
-  font-weight: 500;
+.claimButton:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
 }
 
-.finalCtaAssurance i {
-  color: var(--accent-blue);
+.signIn {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.signIn a {
+  color: #FFFFFF;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.signIn a:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .claimSection {
+    padding: 72px 20px;
+  }
+
+  .urlField {
+    font-size: 1.15rem;
+    padding: 14px 20px;
+  }
 }

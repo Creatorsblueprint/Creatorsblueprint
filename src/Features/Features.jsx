@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import styles from './Features.module.css';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
@@ -32,6 +32,13 @@ const SVG_ICONS = {
 
 function ToolItem({ tool }) {
     const [imgFailed, setImgFailed] = useState(false);
+    const imgRef = useRef(null);
+
+    // On a pre-rendered page the image can fail before React attaches onError; check once mounted.
+    useEffect(() => {
+        const img = imgRef.current;
+        if (img && img.complete && img.naturalWidth === 0) setImgFailed(true);
+    }, []);
 
     return (
         <div className={styles.toolItemRow}>
@@ -39,10 +46,13 @@ function ToolItem({ tool }) {
                 <div className={styles.toolLogoWrapper}>
                     {!imgFailed && tool.logoUrl ? (
                         <img 
+                            ref={imgRef}
                             src={tool.logoUrl} 
                             alt={`${tool.name} Logo`} 
                             className={styles.toolLogoImg} 
                             onError={() => setImgFailed(true)}
+                            loading="lazy"
+                            decoding="async"
                         />
                     ) : (
                         SVG_ICONS[tool.key]
@@ -60,10 +70,10 @@ export default function Features() {
 
     const receiptTools = [
         { key: 'linktree', name: 'Linktree Pro', cost: '55 AED/mo', logoUrl: 'https://cdn.simpleicons.org/linktree/43E660' },
-        { key: 'canva', name: 'Canva Pro', cost: '48 AED/mo', logoUrl: 'https://cdn.simpleicons.org/canva/00C4CC' },
+        { key: 'canva', name: 'Canva Pro', cost: '48 AED/mo', logoUrl: null },
         { key: 'calendly', name: 'Calendly Pro', cost: '59 AED/mo', logoUrl: 'https://cdn.simpleicons.org/calendly/006BFF' },
         { key: 'mailchimp', name: 'Mailchimp', cost: '73 AED/mo', logoUrl: 'https://cdn.simpleicons.org/mailchimp/D97706' },
-        { key: 'teachable', name: 'Teachable', cost: '145 AED/mo', logoUrl: 'https://cdn.simpleicons.org/teachable/FF5A5F' },
+        { key: 'teachable', name: 'Teachable', cost: '145 AED/mo', logoUrl: null },
     ];
 
     return (

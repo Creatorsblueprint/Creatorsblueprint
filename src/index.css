@@ -1,9 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Readex+Pro:wght@400;500;600;700;800&display=swap');
+/* Fonts are loaded once, from index.html. */
 
 :root {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Readex Pro', sans-serif;
-  --font-body:    'Inter', 'Readex Pro', sans-serif;
+  /* System fallbacks close to the brand fonts, used if Google Fonts can't load. */
+  --font-display: 'Plus Jakarta Sans', 'Readex Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-body:    'Inter', 'Readex Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   /* Canvas & Surfaces */
   --bg-page:           #FAF8F5;   /* Warm cream primary canvas */
@@ -149,4 +150,23 @@ html[dir="rtl"] h3,
 html[dir="rtl"] h4,
 html[dir="rtl"] button {
   font-family: 'Readex Pro', 'Plus Jakarta Sans', sans-serif;
+}
+/* Visible keyboard focus everywhere (mouse clicks don't show it). */
+:focus-visible {
+  outline: 3px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+/* Respect the "reduce motion" system setting. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

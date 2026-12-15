@@ -21,6 +21,7 @@ export default function Hero() {
 
     // Continuous typewriter effect cycling through popular creator names
     useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const runTypewriter = () => {
             const currentName = POPULAR_CREATORS[popularIdxRef.current];
 
@@ -62,6 +63,7 @@ export default function Hero() {
     // Mobile carousel auto-advance timer
     useEffect(() => {
         if (!pillars.length) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const slideTimer = setInterval(() => {
             setActiveSlide((prev) => (prev + 1) % pillars.length);
         }, 3600);
@@ -215,18 +217,23 @@ export default function Hero() {
                             {/* Back iPhone: Clean Instagram Profile */}
                             <div className={`${styles.iphoneFrame} ${styles.backPhoneIG}`}>
                                 <img 
-                                    src="/Images/creators/hajira_ig.png" 
-                                    alt="Creator Instagram Profile" 
+                                    src="/Images/creators/hajira_ig.webp" 
+                                    alt="Hajira Khan Instagram profile with a link in bio to her creator store" 
                                     className={styles.iphoneScreenImg}
+                                    width="367"
+                                    height="792"
                                 />
                             </div>
 
                             {/* Front iPhone: Clean Luxury Creators Blueprint Storefront */}
                             <div className={`${styles.iphoneFrame} ${styles.frontPhoneStorefront}`}>
                                 <img 
-                                    src="/Images/creators/hajira_storefront.png" 
-                                    alt="Creator Storefront Preview" 
+                                    src="/Images/creators/hajira_storefront.webp" 
+                                    alt="Hajira Khan creator store built with Creators Blueprint" 
                                     className={styles.iphoneScreenImg}
+                                    width="367"
+                                    height="792"
+                                    fetchPriority="high"
                                 />
                             </div>
 
@@ -248,7 +255,7 @@ export default function Hero() {
                                     <span className={`${styles.pillarAccentDot} ${styles[`dotColor${idx + 1}`]}`}></span>
                                     <span className={styles.pillarEyebrow}>{pillar.badge}</span>
                                 </div>
-                                <h3 className={styles.pillarHeadline}>{pillar.title}</h3>
+                                <h2 className={styles.pillarHeadline}>{pillar.title}</h2>
                                 <p className={styles.pillarSummary}>{pillar.desc}</p>
                             </div>
                         ))}

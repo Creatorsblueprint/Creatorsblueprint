@@ -1,0 +1,26 @@
+# Creators Blueprint
+
+> Creators Blueprint is the link in bio and creator store platform for creators in the UAE and the GCC, available in English and Arabic. Creators get one link (cbstudio.me/yourname) where they sell digital products and 1-on-1 bookings, collect email subscribers, and get paid directly to their bank through Stripe.
+
+Creators Blueprint is also known as CB Studio. The marketing site is https://www.creatorsblueprint.io and the creator app is https://cbstudio.me.
+
+## Plans and pricing (AED)
+
+- Free Plan: 0 AED, free forever, no credit card required. Custom mini site, free downloads and lead magnets, paid digital products and bookings (9% platform fee), Stripe Connect payouts, up to 50 email subscribers, unlimited links, UAE brand deals and affiliate database.
+- Monthly Creator Plan: 99 AED per month after a 7-day free trial (card required, cancel anytime). Everything in Free plus 0% transaction fees, AI product and 3D cover generator, visual product and eBook editor, mini site analytics, unlimited email campaigns, automated product delivery emails, subscriber CSV export, and priority support.
+
+## Key pages
+
+- [Home](https://www.creatorsblueprint.io/): what the platform does, creator stories, features, how it works, pricing and FAQ
+- [Home in Arabic](https://www.creatorsblueprint.io/ar): the same page in Arabic
+- [Pricing](https://www.creatorsblueprint.io/#pricing): Free Plan and Monthly Creator Plan compared
+- [FAQ](https://www.creatorsblueprint.io/#faq): free trial, cancelling, payments, product delivery, who it is for
+- [Sign up](https://cbstudio.me/signup): create a free creator store
+- [Privacy Policy](https://www.creatorsblueprint.io/legal/privacy)
+- [Terms of Service](https://www.creatorsblueprint.io/legal/terms)
+
+## Contact
+
+- Support: help@creatorsblueprint.io
+- Instagram: https://www.instagram.com/creatorsblueprint.io
+- TikTok: https://www.tiktok.com/@creatorsblueprint.io

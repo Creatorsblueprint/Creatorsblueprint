@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /event/admin
+
+Sitemap: https://www.creatorsblueprint.io/sitemap.xml

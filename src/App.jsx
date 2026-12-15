@@ -1,21 +1,27 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Home from './Home/Home.jsx';
 import Footer from './Footer/Footer.jsx';
 import Nav from './Nav/Nav.jsx';
-import Waitlist from './Waitlist/Waitlist.jsx';
-import Privacy from './Privacy/Privacy.jsx';
-import Terms from './Terms/Terms.jsx';
+import useSeo from './useSeo.js';
 
+// Pages other than the homepage load on demand, so the homepage ships less JavaScript.
+// Pre-rendered pages keep their server HTML on screen while their chunk loads.
+const Waitlist = lazy(() => import('./Waitlist/Waitlist.jsx'));
+const Privacy = lazy(() => import('./Privacy/Privacy.jsx'));
+const Terms = lazy(() => import('./Terms/Terms.jsx'));
+const Event = lazy(() => import('./Event/Event.jsx'));
 
-import Event from './Event/Event.jsx';
-import AdminLogin from './Event/admin/loginForm/login.jsx';
-import Checkin from './Event/admin/Checkin/Checkin.jsx';
+// Admin-only screens (QR scanner etc.) load on demand, keeping them out of the public bundle.
+const AdminLogin = lazy(() => import('./Event/admin/loginForm/login.jsx'));
+const Checkin = lazy(() => import('./Event/admin/Checkin/Checkin.jsx'));
 
 function App() {
 
   const [navActive, setNavActive] = useState(true);
   const location = useLocation();
+  useSeo();
 
   useEffect(() => {
     if (location.pathname === '/pricing') {
@@ -36,16 +42,20 @@ function App() {
   const isAdmin = location.pathname.includes('/admin');
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {!isWaitlist && !isAdmin && navActive && (
         <Nav />
       )}
 
 
       <div className="content">
+        <Suspense fallback={null}>
         <Routes>
           {/* Main SaaS Landing Page */}
           <Route path="/" element={<Home setNavActive={setNavActive} />} />
+
+          {/* Arabic homepage */}
+          <Route path="/ar" element={<Home setNavActive={setNavActive} />} />
 
           {/* Pricing route */}
           <Route path="/pricing" element={<Home setNavActive={setNavActive} />} />
@@ -80,12 +90,13 @@ function App() {
           {/* Redirect all other obsolete routes to Home */}
           <Route path="*" element={<Home setNavActive={setNavActive} />} />
         </Routes>
+        </Suspense>
       </div>
 
       {!isWaitlist && !isAdmin && (
         <Footer />
       )}
-    </>
+    </MotionConfig>
   );
 }
 
