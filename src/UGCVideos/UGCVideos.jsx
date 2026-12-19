@@ -9,7 +9,7 @@ const ugcVideosData = [
         creatorHandle: '@rena_sibaei',
         niche: 'Beauty & UGC',
         embedUrl: 'https://www.instagram.com/reel/DbBVIRVS5jZ/?utm_source=ig_embed&utm_campaign=loading',
-        bgImage: '/Images/ugc/ugc_creator1.png'
+        bgImage: '/Images/ugc/ugc_creator1.webp'
     },
     {
         id: 'video-6',
@@ -19,7 +19,7 @@ const ugcVideosData = [
         creatorHandle: '@dubaiwithsena',
         niche: 'Dubai Life & Travel',
         embedUrl: 'https://www.instagram.com/reel/DbH351LIT-7/?utm_source=ig_embed&utm_campaign=loading',
-        bgImage: '/Images/ugc/ugc_creator3.png'
+        bgImage: '/Images/ugc/ugc_creator3.webp'
     }
 ];
 

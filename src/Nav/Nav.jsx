@@ -4,13 +4,32 @@ import styles from "./Nav.module.css";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from '../context/LanguageContext.jsx';
 
+// Links to the other language's homepage when there is one, so it can be followed and indexed.
+function LangSwitch({ href, hrefLang, onToggle, className, title, children }) {
+    if (href) {
+        return (
+            <a
+                href={href}
+                hrefLang={hrefLang}
+                className={className}
+                title={title}
+                onClick={(e) => { e.preventDefault(); onToggle(); }}
+            >
+                {children}
+            </a>
+        );
+    }
+    return <button type="button" className={className} title={title} onClick={onToggle}>{children}</button>;
+}
+
 function Nav() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const navigate = useNavigate();
     const location = useLocation();
-    const { lang, toggleLanguage, t } = useLanguage();
+    const { lang, otherLang, toggleLanguage, langSwitchHref, homePath, t } = useLanguage();
 
-    const handleNavCTAClick = (type) => {
+    const handleNavCTAClick = (type, e) => {
+        if (e) e.preventDefault();
         if (window.fbq) {
             window.fbq('track', 'InitiateCheckout', {
                 content_name: 'Start Free Trial',
@@ -30,12 +49,13 @@ function Nav() {
         }, 150);
     };
 
-    const handleScrollTo = (id) => {
+    const handleScrollTo = (id, e) => {
+        if (e) e.preventDefault();
         setMobileMenuOpen(false);
-        if (location.pathname === '/') {
+        if (location.pathname === homePath) {
             document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
         } else {
-            navigate('/');
+            navigate(homePath);
             setTimeout(() => {
                 document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
             }, 300);
@@ -43,50 +63,61 @@ function Nav() {
     };
 
     return (
-        <motion.div 
+        <motion.nav 
             className={styles.navWrapper}
+            aria-label="Main"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
         >
             <div className={styles.navContainer}>
-                <div className={styles.logo} onClick={() => navigate('/')}>
-                    <img src="/Images/CB_Logos/logo_new_black.png" alt="Creators Blueprint" />
-                </div>
+                <a
+                    href={homePath}
+                    className={styles.logo}
+                    aria-label="Creators Blueprint home"
+                    onClick={(e) => { e.preventDefault(); navigate(homePath); }}
+                >
+                    <img src="/Images/CB_Logos/logo_new_black.png" alt="Creators Blueprint" width="176" height="38" />
+                </a>
                 
                 <div className={styles.links}>
-                    <span className={styles.linkItem} onClick={() => handleScrollTo('spotlight')}>{t.nav.creatorStories}</span>
-                    <span className={styles.linkItem} onClick={() => handleScrollTo('features')}>{t.nav.features}</span>
-                    <span className={styles.linkItem} onClick={() => handleScrollTo('how-it-works')}>{t.nav.howItWorks}</span>
-                    <span className={styles.linkItem} onClick={() => handleScrollTo('pricing')}>{t.nav.pricing}</span>
+                    <a href={`${homePath}#spotlight`} className={styles.linkItem} onClick={(e) => handleScrollTo('spotlight', e)}>{t.nav.creatorStories}</a>
+                    <a href={`${homePath}#features`} className={styles.linkItem} onClick={(e) => handleScrollTo('features', e)}>{t.nav.features}</a>
+                    <a href={`${homePath}#how-it-works`} className={styles.linkItem} onClick={(e) => handleScrollTo('how-it-works', e)}>{t.nav.howItWorks}</a>
+                    <a href={`${homePath}#pricing`} className={styles.linkItem} onClick={(e) => handleScrollTo('pricing', e)}>{t.nav.pricing}</a>
                 </div>
                 
                 <div className={styles.navActionRight}>
-                    <button className={styles.langToggleBtn} onClick={toggleLanguage} title="Switch Language">
+                    <LangSwitch href={langSwitchHref} hrefLang={otherLang} onToggle={toggleLanguage} className={styles.langToggleBtn} title="Switch Language">
                         <span className={lang === 'en' ? styles.langActive : ''}>EN</span>
                         <span className={styles.langDivider}>|</span>
                         <span className={lang === 'ar' ? styles.langActive : ''}>العربية</span>
-                    </button>
+                    </LangSwitch>
 
                     <a href="https://cbstudio.me/login" className={styles.loginLink}>{t.nav.logIn}</a>
-                    <div 
-                        onClick={() => handleNavCTAClick('Desktop')} 
+                    <a
+                        href="https://cbstudio.me"
+                        onClick={(e) => handleNavCTAClick('Desktop', e)}
                         className={styles.ctaButton}
                     >
                         {t.nav.startFreeTrial}
-                    </div>
+                    </a>
                 </div>
 
                 {/* Mobile-only: lang toggle always visible beside hamburger */}
-                <div className={styles.mobileLangPill} onClick={toggleLanguage}>
+                <LangSwitch href={langSwitchHref} hrefLang={otherLang} onToggle={toggleLanguage} className={styles.mobileLangPill} title="Switch Language">
                     <span className={lang === 'en' ? styles.langActive : ''}>EN</span>
                     <span className={styles.langDivider}>|</span>
                     <span className={lang === 'ar' ? styles.langActive : ''}>AR</span>
-                </div>
+                </LangSwitch>
 
                 <div 
                     className={styles.mobileMenuToggle}
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                    aria-expanded={mobileMenuOpen}
                 >
                     <i className={mobileMenuOpen ? "ri-close-line" : "ri-menu-line"}></i>
                 </div>
@@ -100,32 +131,33 @@ function Nav() {
                             exit={{ opacity: 0, scale: 0.95, y: -10 }}
                             transition={{ duration: 0.2 }}
                         >
-                            <span className={styles.mobileLink} onClick={() => handleScrollTo('spotlight')}>{t.nav.creatorStories}</span>
-                            <span className={styles.mobileLink} onClick={() => handleScrollTo('features')}>{t.nav.features}</span>
-                            <span className={styles.mobileLink} onClick={() => handleScrollTo('how-it-works')}>{t.nav.howItWorks}</span>
-                            <span className={styles.mobileLink} onClick={() => handleScrollTo('pricing')}>{t.nav.pricing}</span>
+                            <a href={`${homePath}#spotlight`} className={styles.mobileLink} onClick={(e) => handleScrollTo('spotlight', e)}>{t.nav.creatorStories}</a>
+                            <a href={`${homePath}#features`} className={styles.mobileLink} onClick={(e) => handleScrollTo('features', e)}>{t.nav.features}</a>
+                            <a href={`${homePath}#how-it-works`} className={styles.mobileLink} onClick={(e) => handleScrollTo('how-it-works', e)}>{t.nav.howItWorks}</a>
+                            <a href={`${homePath}#pricing`} className={styles.mobileLink} onClick={(e) => handleScrollTo('pricing', e)}>{t.nav.pricing}</a>
                             
-                            <button className={styles.mobileLangToggleBtn} onClick={toggleLanguage}>
+                            <LangSwitch href={langSwitchHref} hrefLang={otherLang} onToggle={toggleLanguage} className={styles.mobileLangToggleBtn} title="Switch Language">
                                 <span className={lang === 'en' ? styles.langActive : ''}>EN</span>
                                 <span className={styles.langDivider}>|</span>
                                 <span className={lang === 'ar' ? styles.langActive : ''}>العربية</span>
-                            </button>
+                            </LangSwitch>
 
                             <a href="https://cbstudio.me/login" className={styles.mobileLoginLink}>{t.nav.logIn}</a>
-                            <div 
+                            <a
+                                href="https://cbstudio.me"
                                 className={styles.mobileCtaButton}
-                                onClick={() => {
+                                onClick={(e) => {
                                     setMobileMenuOpen(false);
-                                    handleNavCTAClick('Mobile');
+                                    handleNavCTAClick('Mobile', e);
                                 }}
                             >
                                 {t.nav.startFreeTrial}
-                            </div>
+                            </a>
                         </motion.div>
                     )}
                 </AnimatePresence>
             </div>
-        </motion.div>
+        </motion.nav>
     );
 }
 

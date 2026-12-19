@@ -9,8 +9,8 @@ const TEXT_REVIEWS = [
 ];
 
 const UGC_REELS = [
-    { href: 'https://www.instagram.com/reel/DbBVIRVS5jZ/', src: '/Images/ugc/ugc_creator1.png', name: 'Rena Sibaei',         handle: '@rena_sibaei',   alt: 'Rena Sibaei Video Screenshot' },
-    { href: 'https://www.instagram.com/reel/DbH351LIT-7/', src: '/Images/ugc/ugc_creator3.png', name: 'Sena Bayram',         handle: '@dubaiwithsena', alt: 'Sena Bayram Video Screenshot' },
+    { href: 'https://www.instagram.com/reel/DbBVIRVS5jZ/', src: '/Images/ugc/ugc_creator1.webp', name: 'Rena Sibaei',         handle: '@rena_sibaei',   alt: 'Rena Sibaei Video Screenshot' },
+    { href: 'https://www.instagram.com/reel/DbH351LIT-7/', src: '/Images/ugc/ugc_creator3.webp', name: 'Sena Bayram',         handle: '@dubaiwithsena', alt: 'Sena Bayram Video Screenshot' },
 ];
 
 function TextFeedbackCard({ review, text, isMobileCarousel }) {
@@ -36,7 +36,7 @@ function UGCReelCard({ reel, isMobileCarousel }) {
     return (
         <a href={reel.href} target="_blank" rel="noopener noreferrer" className={`${styles.ugcReelFrameCard} ${isMobileCarousel ? styles.carouselCardEqual : ''}`}>
             <div className={styles.playButtonOverlay}><i className="ri-play-fill"></i></div>
-            <img src={reel.src} alt={reel.alt} className={styles.ugcScreenshotImg} />
+            <img src={reel.src} alt={reel.alt} className={styles.ugcScreenshotImg} loading="lazy" decoding="async" />
             <div className={styles.reelOverlayFooter}>
                 <div className={styles.reelCreatorInfo}>
                     <strong>{reel.name} <i className={`ri-checkbox-circle-fill ${styles.verifiedIconOnDark}`}></i></strong>

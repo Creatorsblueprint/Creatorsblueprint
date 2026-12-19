@@ -8,42 +8,42 @@ const creatorShowcaseData = [
         name: 'Hajira Khan',
         handle: '@hajrakhaaainn',
         followers: '247K Followers',
-        posterImage: '/Images/creators/hajira_storefront.png'
+        posterImage: '/Images/creators/hajira_storefront.webp'
     },
     {
         id: 'caroline',
         name: 'Caroline Labouchere',
         handle: '@carolinelabouchere',
         followers: '683K Followers',
-        posterImage: '/Images/creators/caroline_storefront.png'
+        posterImage: '/Images/creators/caroline_storefront.webp'
     },
     {
         id: 'yasmine',
         name: 'Yasmine Chelly',
         handle: '@yasminechelly',
         followers: '185K Followers',
-        posterImage: '/Images/creators/yasmine_storefront.png'
+        posterImage: '/Images/creators/yasmine_storefront.webp'
     },
     {
         id: 'ayesha',
         name: 'Ayesha',
         handle: '@ayesha',
         followers: '10.5K Followers',
-        posterImage: '/Images/creators/ayesha_storefront.png'
+        posterImage: '/Images/creators/ayesha_storefront.webp'
     },
     {
         id: 'rena',
         name: 'Rena Sibaei',
         handle: '@rena_sibaei',
         followers: '4.9K Followers',
-        posterImage: '/Images/creators/rena_storefront.png'
+        posterImage: '/Images/creators/rena_storefront.webp'
     },
     {
         id: 'sena',
         name: 'Sena Bayram',
         handle: '@dubaiwithsena',
         followers: '2,179 Followers',
-        posterImage: '/Images/creators/sena_storefront.png'
+        posterImage: '/Images/creators/sena_storefront.webp'
     }
 ];
 

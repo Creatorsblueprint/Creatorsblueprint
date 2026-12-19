@@ -3,7 +3,7 @@ import styles from './Footer.module.css';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 export default function Footer() {
-    const { t } = useLanguage();
+    const { t, homePath } = useLanguage();
 
     return (
         <footer className={styles.footer}>
@@ -11,16 +11,17 @@ export default function Footer() {
                 
                 <div className={styles.footerMain}>
                     <div className={styles.footerBrand}>
-                        <img src="/Images/CB_Logos/logo_new_black.png" alt="Creators Blueprint" className={styles.footerLogo} />
+                        <img src="/Images/CB_Logos/logo_new_black.png" alt="Creators Blueprint" className={styles.footerLogo} loading="lazy" />
                         <p className={styles.footerTagline}>
                             {t.footer.tagline}
                         </p>
                     </div>
 
                     <div className={styles.footerLinks}>
-                        <a href="#features">{t.nav?.features || 'Features'}</a>
-                        <a href="#spotlight">{t.nav?.creatorStories || 'Creators'}</a>
-                        <a href="#how-it-works">{t.nav?.howItWorks || 'How it Works'}</a>
+                        <a href={`${homePath}#features`}>{t.nav?.features || 'Features'}</a>
+                        <a href={`${homePath}#spotlight`}>{t.nav?.creatorStories || 'Creators'}</a>
+                        <a href={`${homePath}#how-it-works`}>{t.nav?.howItWorks || 'How it Works'}</a>
+                        <a href={`${homePath}#pricing`}>{t.nav?.pricing || 'Pricing'}</a>
                         <Link to="/legal/privacy">{t.footer.privacy}</Link>
                         <Link to="/legal/terms">{t.footer.terms}</Link>
                         <a href="mailto:help@creatorsblueprint.io">{t.footer.support || 'Support'}</a>
